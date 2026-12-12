@@ -102,7 +102,8 @@ empty/malformed responses, conflicting entries, corrupt state and writer locks.
 A manual read-only trial retrieved 10 SDK releases, 10 Ollama releases and 458
 Claude Code version sections. All three baselined with zero emitted changes.
 A second read exposed rotating signed image URLs; a regression fixture now verifies
-that signature rotation alone is suppressed. No production state, credentials or
+that signature rotation alone is suppressed. A fresh baseline followed by a second
+real CLI read then reported duplicates of 10/10/458 and zero changes for all sources. No production state, credentials or
 external delivery was used.
 
 Limits: the release Atom feeds expose a bounded rolling window; changes that appear

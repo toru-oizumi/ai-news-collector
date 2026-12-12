@@ -14,3 +14,5 @@ slack-input/
 slack-output/
 latest-collect.json
 slack-artifacts.json
+
+.tools/

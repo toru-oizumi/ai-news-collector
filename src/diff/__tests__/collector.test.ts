@@ -1,10 +1,10 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { collectDiff, readState } from "../collector.js";
-import { type DiffSource, canonicalUrl, parseClaudeChangelog, parseReleases } from "../sources.js";
+import { canonicalUrl, type DiffSource, parseClaudeChangelog, parseReleases } from "../sources.js";
 
 const fixture = (name: string) => readFile(new URL(`./fixtures/${name}`, import.meta.url), "utf8");
 const source: DiffSource = {
@@ -157,6 +157,73 @@ describe("primary source diff collection", () => {
       time
     );
     expect(edited.changes).toHaveLength(1);
+  });
+
+  it("rejects a real simultaneous writer, then resumes idempotently", async () => {
+    const text = await fixture("releases.atom");
+    let release: () => void = () => {};
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let entered: () => void = () => {};
+    const locked = new Promise<void>((resolve) => {
+      entered = resolve;
+    });
+    const first = collectDiff(
+      path,
+      [source],
+      async () => {
+        entered();
+        await gate;
+        return text;
+      },
+      time
+    );
+    await locked;
+    await expect(collectDiff(path, [source], async () => text, time)).rejects.toThrow();
+    release();
+    await first;
+    expect((await collectDiff(path, [source], async () => text, time)).changes).toEqual([]);
+  });
+
+  it("recovers a killed writer without losing or repeating a committed change", async () => {
+    const text = await fixture("releases.atom");
+    await collectDiff(path, [source], async () => text, time);
+    const changed = text.replace("Added a tool.", "Added two tools.");
+    const script = `
+      import { collectDiff } from "./src/diff/collector.ts";
+      import { parseReleases } from "./src/diff/sources.ts";
+      const source = ${JSON.stringify(source)};
+      source.parse = parseReleases;
+      await collectDiff(${JSON.stringify(path)}, [source, {...source, id: "wait", url: "https://example.com/wait"}], async (url) => {
+        if (url === "https://example.com/wait") { console.log("WAITING"); setInterval(() => {}, 1000); await new Promise(() => {}); }
+        return ${JSON.stringify(changed)};
+      });`;
+    const child = spawn(
+      process.execPath,
+      ["--import", "tsx", "--input-type=module", "-e", script],
+      { stdio: ["ignore", "pipe", "pipe"] }
+    );
+    try {
+      await new Promise<void>((resolve, reject) => {
+        child.stdout.on("data", (data) => {
+          if (data.toString().includes("WAITING")) resolve();
+        });
+        child.once("error", reject);
+        child.once("exit", () => reject(new Error("Child exited before interruption point")));
+      });
+      const exited = new Promise<void>((resolve) => child.once("exit", () => resolve()));
+      child.kill("SIGKILL");
+      await exited;
+      expect((await readState(path)).runs).toHaveLength(1);
+      // Explicit stale-lock recovery, only after verifying that the writer is dead.
+      await rm(`${path}.lock`, { recursive: true });
+      const resumed = await collectDiff(path, [source], async () => changed, time);
+      expect(resumed.changes).toHaveLength(1);
+      expect((await collectDiff(path, [source], async () => changed, time)).changes).toEqual([]);
+    } finally {
+      child.kill("SIGKILL");
+    }
   });
 
   it("counts exact in-feed duplicates but rejects conflicting same-URL data", async () => {

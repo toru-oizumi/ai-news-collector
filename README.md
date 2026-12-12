@@ -59,7 +59,7 @@ Existing scheduled entry points are unchanged.
 2. Create a new Notion Database with the following properties:
 
 | Property | Type | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Title | Title | Default title column |
 | URL | URL | |
 | Source | Select | |
@@ -147,7 +147,7 @@ the same page without it, so the token stops appearing in history and `Referer` 
 ### 7. Local Setup
 
 ```bash
-# Install Node.js 24 via mise
+# Install Node.js 26.15.0 via mise
 mise install
 
 # Install dependencies
@@ -202,7 +202,7 @@ dev` whenever you touch `worker/`.
 Layout:
 
 | Route | Contents |
-|---|---|
+| --- | --- |
 | `/` … `/4/` | The most recent 200 articles, grouped by collection date |
 | `/archive/` | Every month, with a bar per month's volume |
 | `/archive/2026-07/` | That month in collection order |
@@ -229,6 +229,10 @@ Design notes worth knowing before changing it:
   full-text search.
 
 ## Development
+
+Use [the pinned toolchain and three verification stages](docs/development-gates.md).
+The complete online gate currently reports the documented npm bundled-dependency
+security blocker; offline success alone is insufficient for merge.
 
 ```bash
 npm test            # vitest watch mode

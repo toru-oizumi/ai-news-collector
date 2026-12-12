@@ -1,5 +1,5 @@
 import type { Client } from "@notionhq/client";
-import { describe, expect, it, vi } from "vitest";
+import { expect, it, vi } from "vitest";
 import { NotionRequestPolicy } from "../../notion/request-policy.js";
 import { persistSummary } from "../notion-store.js";
 import type { EnrichmentRow } from "../processor.js";

@@ -39,31 +39,29 @@ if (groupByDate) {
 ---
 
 <div class="feed" id={id}>
-  {
-    groups.map(([date, rows, offset]) => (
-      <>
-        {groupByDate && date && (
-          <h2 class="feed__day">
-            <span class="feed__day-date">{date}</span>
-            <span class="feed__day-count">{rows.length} 件</span>
-          </h2>
-        )}
-        {rows.map((article, i) => (
-          <ArticleRow
-            title={article.title}
-            url={article.url}
-            source={article.source}
-            category={article.category}
-            score={article.score}
-            summary={article.summary}
-            date={dateOf(article)}
-            status={article.status}
-            lang={article.lang}
-            notionUrl={article.notionUrl}
-            index={offset + i}
-          />
-        ))}
-      </>
-    ))
-  }
+  {groups.map(([date, rows, offset]) => (
+    <>
+      {groupByDate && date && (
+        <h2 class="feed__day">
+          <span class="feed__day-date">{date}</span>
+          <span class="feed__day-count">{rows.length} 件</span>
+        </h2>
+      )}
+      {rows.map((article, i) => (
+        <ArticleRow
+          title={article.title}
+          url={article.url}
+          source={article.source}
+          category={article.category}
+          score={article.score}
+          summary={article.summary}
+          date={dateOf(article)}
+          status={article.status}
+          lang={article.lang}
+          notionUrl={article.notionUrl}
+          index={offset + i}
+        />
+      ))}
+    </>
+  ))}
 </div>

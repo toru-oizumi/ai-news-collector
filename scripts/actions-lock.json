@@ -1,0 +1,26 @@
+{
+  "actions/checkout": {
+    "tag": "v7.0.1",
+    "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+  },
+  "actions/setup-node": {
+    "tag": "v7.2.0",
+    "sha": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
+  },
+  "actions/cache": {
+    "tag": "v6.1.0",
+    "sha": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9"
+  },
+  "actions/download-artifact": {
+    "tag": "v8.0.2",
+    "sha": "9000827ccba6bdab643e8b6fd33ac0654aef8333"
+  },
+  "actions/upload-artifact": {
+    "tag": "v7.0.2",
+    "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+  },
+  "actions/github-script": {
+    "tag": "v9.0.0",
+    "sha": "3a2844b7e9c422d3c10d287c895573f7108da1b3"
+  }
+}

@@ -22,9 +22,15 @@ const LABEL = `タイトル・ソース・カテゴリを検索（直近 ${SEARC
     aria-label={LABEL}
   />
   <div class="toolbar__filters" role="group" aria-label="絞り込み">
-    <button class="chip" type="button" data-filter="ja" aria-pressed="false">日本語</button>
-    <button class="chip" type="button" data-filter="primary" aria-pressed="false">一次情報</button>
-    <button class="chip" type="button" data-filter="starred" aria-pressed="false">★</button>
+    <button class="chip" type="button" data-filter="ja" aria-pressed="false">
+      日本語
+    </button>
+    <button class="chip" type="button" data-filter="primary" aria-pressed="false">
+      一次情報
+    </button>
+    <button class="chip" type="button" data-filter="starred" aria-pressed="false">
+      ★
+    </button>
   </div>
 </div>
 
@@ -137,8 +143,7 @@ const LABEL = `タイトル・ソース・カテゴリを検索（直近 ${SEARC
   function escapeHtml(value: string): string {
     return value.replace(
       /[&<>"']/g,
-      (ch) =>
-        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] ?? ch
+      (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] ?? ch
     );
   }
 
@@ -159,10 +164,7 @@ const LABEL = `タイトル・ソース・カテゴリを検索（直近 ${SEARC
     ].join("");
 
     const cats = item.category
-      .map(
-        (c) =>
-          `<a class="tag" href="/category/${encodeURIComponent(c)}/">${escapeHtml(c)}</a>`
-      )
+      .map((c) => `<a class="tag" href="/category/${encodeURIComponent(c)}/">${escapeHtml(c)}</a>`)
       .join("");
 
     return `<article class="${cls}">

@@ -2,7 +2,7 @@ import type { Client } from "@notionhq/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { STATE_MARKER } from "../../enrichment/state.js";
 import { NotionRequestPolicy } from "../../notion/request-policy.js";
-import { MAX_ARTICLE_AGE_MS, digest } from "../bundle.js";
+import { digest, MAX_ARTICLE_AGE_MS } from "../bundle.js";
 import { readBriefCandidates } from "../notion-reader.js";
 
 afterEach(() => vi.restoreAllMocks());

@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+# Generated dependencies, binary tools and local runtime state are not source.
+[allowlist]
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.tools/''',
+  '''(^|/)\.runtime/''',
+  '''(^|/)\.git/''',
+  '''(^|/)dist/''',
+  '''(^|/)\.astro/''',
+  '''(^|/)\.wrangler/'''
+]

@@ -1,4 +1,4 @@
-import { MISTRAL_CONFIG, env } from "../config.js";
+import { env, MISTRAL_CONFIG } from "../config.js";
 import {
   MistralRequestError,
   type ModelFailure,

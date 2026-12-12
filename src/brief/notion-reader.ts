@@ -4,10 +4,10 @@ import { type NotionRequestPolicy, notionPolicy } from "../notion/request-policy
 import {
   type BriefCandidate,
   CANDIDATE_SCAN_LIMIT,
-  MAX_ARTICLE_AGE_MS,
-  MAX_PUBLISHED_AGE_MS,
   hasGroundedSummary,
   isFreshArticle,
+  MAX_ARTICLE_AGE_MS,
+  MAX_PUBLISHED_AGE_MS,
 } from "./bundle.js";
 
 interface Props {
@@ -88,7 +88,7 @@ export async function readBriefCandidates(
           "type" in block && block.type === "code" ? [readState(text(block.code.rich_text))] : []
         )
         .find((item) => item !== null);
-      if (!state || state.status !== "ready" || state.input !== "article_body") continue;
+      if (state?.status !== "ready" || state.input !== "article_body") continue;
       const candidate: BriefCandidate = {
         id: page.id,
         title: text(props.Title?.title),

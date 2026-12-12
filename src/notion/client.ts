@@ -1,5 +1,5 @@
 import { APIResponseError, Client } from "@notionhq/client";
-import { SOURCE_META, env } from "../config.js";
+import { env, SOURCE_META } from "../config.js";
 import { initialState, processingBlock } from "../enrichment/state.js";
 import { lookupUrls } from "../pipeline/dedup.js";
 import type { Article, ArticleSaveResult } from "../types.js";

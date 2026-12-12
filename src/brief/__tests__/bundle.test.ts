@@ -6,13 +6,13 @@ import { preparePending } from "../../collection/priority.js";
 import type { RunIdentity, StageReport } from "../../runtime/reports.js";
 import type { Article } from "../../types.js";
 import {
+  assertDeliverable,
   type BriefCandidate,
+  buildBundle,
+  digest,
   MAX_ARTICLE_AGE_MS,
   MAX_BRIEF_AGE_MS,
   MAX_PUBLISHED_AGE_MS,
-  assertDeliverable,
-  buildBundle,
-  digest,
   renderBundle,
 } from "../bundle.js";
 import { verifyBriefFiles, writeBriefFiles } from "../files.js";

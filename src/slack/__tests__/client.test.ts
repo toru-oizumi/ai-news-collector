@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Article } from "../../types.js";
-import { type SlackBlock, buildArticleReplyBlocks, buildDigestHeaderBlocks } from "../client.js";
+import { buildArticleReplyBlocks, buildDigestHeaderBlocks, type SlackBlock } from "../client.js";
 
 function makeArticle(overrides: Partial<Article> = {}): Article {
   return {

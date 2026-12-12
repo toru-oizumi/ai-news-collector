@@ -18,12 +18,13 @@
   --hakugun: #4d777d; /* 白群 */
   --yamabuki: #9a7409; /* 山吹 — starred only */
 
-  --font-prose: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic",
-    "Noto Sans JP", "Segoe UI", sans-serif;
+  --font-prose:
+    -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    "Segoe UI", sans-serif;
   /* Every machine-computed value — score, votes, dates, source labels — is set in mono.
    * The prose/mono split mirrors the content: written summaries vs. computed metadata. */
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Roboto Mono", Menlo,
-    monospace;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Roboto Mono", Menlo, monospace;
 
   --rail-width: 4.5rem;
   --score-width: 2.25rem;
@@ -289,11 +290,7 @@ a {
 .row--ja .row__bar {
   /* Japanese secondary sources are hatched rather than solid, so the mix of
    * primary and commentary is legible at a glance without a legend. */
-  background: repeating-linear-gradient(
-    135deg,
-    var(--hakugun) 0 2px,
-    transparent 2px 4px
-  );
+  background: repeating-linear-gradient(135deg, var(--hakugun) 0 2px, transparent 2px 4px);
   opacity: 1;
 }
 

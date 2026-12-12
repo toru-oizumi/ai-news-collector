@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { dirname } from "node:path";
 import { atomicJson } from "../runtime/reports.js";
-import { type DiffSource, type Entry, canonicalUrl, fetchText } from "./sources.js";
+import { canonicalUrl, type DiffSource, type Entry, fetchText } from "./sources.js";
 
 interface Snapshot extends Entry {
   fingerprint: string;

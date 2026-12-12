@@ -1,4 +1,4 @@
-import { SLACK_CONFIG, env } from "../config.js";
+import { env, SLACK_CONFIG } from "../config.js";
 import type { Article } from "../types.js";
 
 /** A Slack Block Kit block. Loosely typed — we only build a few known shapes. */

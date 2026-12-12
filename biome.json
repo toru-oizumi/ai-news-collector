@@ -1,17 +1,21 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
-  "organizeImports": {
-    "enabled": true
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "formatter": {
@@ -27,6 +31,21 @@
     }
   },
   "files": {
-    "include": ["src/**/*.ts"]
+    "includes": [
+      "src/**/*.ts",
+      "scripts/**/*.mjs",
+      "web/src/**/*.ts",
+      "web/worker/**/*.ts",
+      "*config.ts",
+      "web/*config.ts",
+      "biome.json",
+      "package.json",
+      "web/package.json",
+      "tools/package.json",
+      "scripts/tools-lock.json",
+      ".codex/hooks.json",
+      "web/test-setup.ts",
+      "scripts/actions-lock.json"
+    ]
   }
 }

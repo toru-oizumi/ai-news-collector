@@ -1,0 +1,7 @@
+{
+  "name": "ai-news-toolchain",
+  "private": true,
+  "dependencies": {
+    "npm": "12.2.3"
+  }
+}

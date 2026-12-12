@@ -1,4 +1,4 @@
-import { QIITA_CONFIG, env } from "../config.js";
+import { env, QIITA_CONFIG } from "../config.js";
 import type { Article, Fetcher } from "../types.js";
 
 /** An item from the Qiita API v2 `/items` endpoint. Only the fields we use are typed. */

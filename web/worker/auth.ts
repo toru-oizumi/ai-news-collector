@@ -38,9 +38,7 @@ export const MIN_TOKEN_LENGTH = 24;
  */
 export function isTokenUsable(token: string | undefined): token is string {
   return (
-    typeof token === "string" &&
-    token.length >= MIN_TOKEN_LENGTH &&
-    COOKIE_SAFE_TOKEN.test(token)
+    typeof token === "string" && token.length >= MIN_TOKEN_LENGTH && COOKIE_SAFE_TOKEN.test(token)
   );
 }
 

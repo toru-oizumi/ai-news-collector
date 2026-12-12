@@ -1,0 +1,18 @@
+{
+  "description": "Repo-local post-edit feedback; requires the user's normal Codex hook trust review.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^(apply_patch|Edit|Write|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/post-edit.mjs\"",
+            "timeout": 120,
+            "statusMessage": "Checking edited repository files"
+          }
+        ]
+      }
+    ]
+  }
+}

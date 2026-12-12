@@ -16,7 +16,7 @@
 ## 採用するソース一覧
 
 | ソース | 種別 | エンドポイント | crowd score | 採否 | 備考 |
-|--------|------|----------------|-------------|------|------|
+| -------- | ------ | ---------------- | ------------- | ------ | ------ |
 | **Lobsters** | JSON API | `https://lobste.rs/hottest.json` | ✅ `score` | 採用 | 専用 fetcher。AI 関連 tag/keyword で絞る |
 | **Hacker News** | JSON API | `https://hn.algolia.com/api/v1/search` (既存) | ✅ `points` | 既存を crowd 化 | `num_comments` も取得済み |
 | **Simon Willison** | Atom | `https://simonwillison.net/atom/everything/` | ❌ | 採用 | practitioner 価値が高い。全件取り込み |
@@ -167,7 +167,7 @@ crowd 系への予約枠が必要だが、Phase 1 のスコープ外とする（
 到達性を再確認した（Phase 0 同様、追加前の疎通検証）。実測 (2026-06):
 
 | 候補 | URL | 結果 | 判断 |
-|------|-----|------|------|
+| ------ | ----- | ------ | ------ |
 | Mistral 公式 | `https://mistral.ai/rss.xml` | 200 / FEED / 73 items | **採用**（"Mistral AI Blog"。Medium 3.5 等のモデルリリースが流れる） |
 | Mistral 公式(旧) | `/news/rss.xml`, `/feed.xml` | 404 | 不採用（過去に削除した URL。現在も404） |
 | Mistral ミラー | Olshansk `feed_mistral.xml` | 200 / 54 items | 公式が復活したため不使用（一次ソース優先） |
@@ -191,7 +191,7 @@ X(Twitter) 生データは玉石混交で直接利用に不適なため、AI Twi
 要約しているサイトの RSS を取り込む方針とした。候補の到達性を実測 (2026-06):
 
 | 候補 | URL | 結果 | 判断 |
-|------|-----|------|------|
+| ------ | ----- | ------ | ------ |
 | smol.ai AINews | `https://news.smol.ai/rss.xml` | 200 / FEED / 651 items / 全文あり | **採用**。"Weekday recaps of top News for AI Engineers"。AI Twitter+Discord+Reddit の日次キュレーション。公式 RSS で安定。 |
 | TLDR AI | `https://tldr.tech/api/rss/ai` | 200 / 20 items | 稼働。別編集視点の日刊。補完候補だが今回は見送り。 |
 | Last Week in AI | `https://lastweekin.ai/feed` | 200 / 週次 | 稼働だが週次で頻度低め。候補。 |

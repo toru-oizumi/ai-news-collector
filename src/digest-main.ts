@@ -1,5 +1,5 @@
 import { Client } from "@notionhq/client";
-import { MISTRAL_CONFIG, env } from "./config.js";
+import { env, MISTRAL_CONFIG } from "./config.js";
 import { closeBrowser, fetchArticle } from "./digest/fetcher.js";
 import { callMistral } from "./digest/mistral-client.js";
 import { loadBacklog, saveBacklog } from "./enrichment/backlog.js";
@@ -10,7 +10,7 @@ import { runEnrichment } from "./enrichment/runner.js";
 import { processingBlock } from "./enrichment/state.js";
 import { boundedNotionFetch } from "./notion/bounded-fetch.js";
 import { NotionRequestPolicy } from "./notion/request-policy.js";
-import { type StageReport, runReported } from "./runtime/reports.js";
+import { runReported, type StageReport } from "./runtime/reports.js";
 
 async function main(report?: StageReport): Promise<void> {
   if (env.DRY_RUN) {
