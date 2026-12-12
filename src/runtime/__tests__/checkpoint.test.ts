@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { sealCheckpoint, validateCheckpoint } from "../checkpoint.js";
-import { type RunIdentity, loadReport, runReported } from "../reports.js";
+import { loadReport, type RunIdentity, runReported } from "../reports.js";
 
 const run: RunIdentity = {
   repository: "test/repo",

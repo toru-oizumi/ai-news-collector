@@ -9,7 +9,10 @@ import { type Article, byNewest, PER_PAGE, RECENT_LIMIT } from "../lib/articles"
 
 export const getStaticPaths = (async ({ paginate }) => {
   const entries = await getCollection("articles");
-  const recent = entries.map((e) => e.data).sort(byNewest).slice(0, RECENT_LIMIT);
+  const recent = entries
+    .map((e) => e.data)
+    .sort(byNewest)
+    .slice(0, RECENT_LIMIT);
   return paginate(recent, { pageSize: PER_PAGE });
 }) satisfies GetStaticPaths;
 

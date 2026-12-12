@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { SLACK_CONFIG, env } from "../config.js";
+import { env, SLACK_CONFIG } from "../config.js";
 import type { ExportedArticle } from "../notion/client.js";
 import { postMessage } from "../slack/client.js";
 import type { Article } from "../types.js";

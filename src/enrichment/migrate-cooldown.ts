@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { safeModelFailure } from "../digest/failures.js";
 import { sealCheckpoint, validateCheckpoint } from "../runtime/checkpoint.js";
-import { type RunIdentity, type StageReport, currentRun } from "../runtime/reports.js";
+import { currentRun, type RunIdentity, type StageReport } from "../runtime/reports.js";
 import { loadModelCooldownState, saveModelCooldown } from "./model-cooldown.js";
 
 /** Offline, explicit reconciliation from a sealed checkpoint; never anchor a retry to now. */

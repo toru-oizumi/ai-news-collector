@@ -1,5 +1,6 @@
 import { migrateModelCooldown } from "../enrichment/migrate-cooldown.js";
 import { sealCheckpoint, validateCheckpoint } from "./checkpoint.js";
+
 const mode = process.argv[2];
 const action =
   mode === "seal"

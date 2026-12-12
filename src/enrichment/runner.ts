@@ -2,7 +2,7 @@ import { type ModelFailure, safeModelFailure } from "../digest/failures.js";
 import { type NotionDiagnostic, NotionRequestError } from "../notion/request-policy.js";
 import type { PendingPage } from "./backlog.js";
 import type { EnrichmentRow } from "./processor.js";
-import { type ProcessingState, eligible } from "./state.js";
+import { eligible, type ProcessingState } from "./state.js";
 
 export function finished(state: ProcessingState): boolean {
   return (

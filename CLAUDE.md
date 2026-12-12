@@ -8,8 +8,8 @@ GitHub Actions で 6 時間ごとに収集する。クラウド brief と導入�
 ### 技術スタック
 
 | ツール | 用途 |
-|--------|------|
-| Node.js 24 | ランタイム (mise 管理) |
+| -------- | ------ |
+| Node.js 26.15.0 | ランタイム (mise 管理) |
 | TypeScript 5 (strict) | 言語 |
 | Biome | Lint / Format |
 | Vitest | テスト |
@@ -76,7 +76,7 @@ GitHub Actions で 6 時間ごとに収集する。クラウド brief と導入�
 
 ```bash
 # 環境セットアップ
-mise install               # Node.js 24 をインストール
+mise install               # Node.js 26.15.0 をインストール
 
 # 実行
 npm run collect            # 本番実行 (Notion 保存のみ、Mistral / Slack は呼ばない)
@@ -249,7 +249,7 @@ Notion → JSON スナップショット → Astro SSG の 3 段。Astro から 
 ## Environment Variables
 
 | 変数名 | 必須 | 説明 |
-|--------|------|------|
+| -------- | ------ | ------ |
 | `NOTION_API_KEY` | 本番のみ | Notion Integration の API Key |
 | `NOTION_DATABASE_ID` | 本番のみ | 対象 Database の ID |
 | `MISTRAL_API_KEY` | 要約ジョブのみ | Mistral AI Console の API Key |

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { readFile, readdir } from "node:fs/promises";
-import { type RunIdentity, atomicJson, currentRun } from "./reports.js";
+import { readdir, readFile } from "node:fs/promises";
+import { atomicJson, currentRun, type RunIdentity } from "./reports.js";
 
 interface CheckpointManifest {
   schemaVersion: 1;

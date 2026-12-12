@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import {
-  type SlackPostResponse,
   buildArticleReplyBlocks,
   buildArticleReplyText,
   buildDigestHeaderBlocks,
+  type SlackPostResponse,
 } from "../slack/client.js";
 import type { Article } from "../types.js";
 

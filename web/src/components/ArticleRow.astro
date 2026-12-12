@@ -18,8 +18,19 @@ interface Props {
   index?: number;
 }
 
-const { title, url, source, category, score, summary, date, status, lang, notionUrl, index = 0 } =
-  Astro.props;
+const {
+  title,
+  url,
+  source,
+  category,
+  score,
+  summary,
+  date,
+  status,
+  lang,
+  notionUrl,
+  index = 0,
+} = Astro.props;
 
 /**
  * Rows are for deciding what to open, so the summary is trimmed to about three lines.
@@ -48,11 +59,7 @@ const barWidth = `${Math.min(100, Math.max(3, Math.round(fraction * 100)))}%`;
 const barDelay = `${Math.min(index, 24) * 14}ms`;
 
 const isStarred = status === "Starred";
-const classes = [
-  "row",
-  isStarred && "row--starred",
-  lang === "ja" && !isStarred && "row--ja",
-]
+const classes = ["row", isStarred && "row--starred", lang === "ja" && !isStarred && "row--ja"]
   .filter(Boolean)
   .join(" ");
 
@@ -65,26 +72,30 @@ const sourceHref = `/source/${encodeURIComponent(source)}/`;
     <div class="row__bar" style={`--bar-width:${barWidth};--bar-delay:${barDelay}`}></div>
   </div>
   <div class="row__body">
-    <a class="row__title" href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+    <a class="row__title" href={url} target="_blank" rel="noopener noreferrer">
+      {title}
+    </a>
     <div class="row__meta">
-      <a class="row__meta-source" href={sourceHref}>{source}</a>
+      <a class="row__meta-source" href={sourceHref}>
+        {source}
+      </a>
       {date && <span>{date}</span>}
       {isStarred && <span class="row__meta-star">★</span>}
-      {
-        notionUrl && (
-          /* Repeated on every row, it competed with the source name for attention.
+      {notionUrl && (
+        /* Repeated on every row, it competed with the source name for attention.
              Revealed on hover, and always present for keyboard and screen readers. */
-          <a class="row__notion" href={notionUrl} target="_blank" rel="noopener noreferrer">
-            Notion
-          </a>
-        )
-      }
+        <a class="row__notion" href={notionUrl} target="_blank" rel="noopener noreferrer">
+          Notion
+        </a>
+      )}
     </div>
     {excerpt && <p class="row__summary">{excerpt}</p>}
     {category.length > 0 && (
       <div class="row__cats">
         {category.map((c) => (
-          <a class="tag" href={`/category/${encodeURIComponent(c)}/`}>{c}</a>
+          <a class="tag" href={`/category/${encodeURIComponent(c)}/`}>
+            {c}
+          </a>
         ))}
       </div>
     )}

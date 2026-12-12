@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   BOOTSTRAP_PARAM,
-  COOKIE_NAME,
-  MIN_TOKEN_LENGTH,
   buildCookie,
+  COOKIE_NAME,
   isAuthorized,
   isTokenUsable,
+  MIN_TOKEN_LENGTH,
   readCookie,
   redirectTargetWithoutToken,
   timingSafeEqual,

@@ -11,6 +11,10 @@ on:
         required: false
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -23,15 +27,22 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: "24"
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.0"
           cache: "npm"
 
+      - name: Bootstrap locked npm
+        run: |
+          npm ci --prefix tools --ignore-scripts --no-audit
+          echo "$GITHUB_WORKSPACE/tools/node_modules/.bin" >> "$GITHUB_PATH"
+
       - name: Install collector dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts --no-audit
 
       # Notion → web/src/data/articles.json. Keeping Notion access in the collector
       # package means the site build needs no credentials of its own.
@@ -44,14 +55,14 @@ jobs:
       # Existing gated host only. No new public host or bypass of the Worker gate.
       - name: Include same-run brief inside the existing site gate
         if: ${{ inputs.brief_artifact != '' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.brief_artifact }}
           path: web/public/brief
 
       - name: Install site dependencies
         working-directory: web
-        run: npm ci
+        run: npm ci --ignore-scripts --no-audit
 
       # Builds even without Cloudflare secrets, so a broken site build still fails
       # loudly rather than hiding behind a skipped deploy.

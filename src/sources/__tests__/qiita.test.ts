@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { QIITA_CONFIG } from "../../config.js";
-import { type QiitaItem, isRelevantItem, toArticle } from "../qiita.js";
+import { isRelevantItem, type QiitaItem, toArticle } from "../qiita.js";
 
 const NOW = new Date("2026-08-10T00:00:00.000Z").getTime();
 

@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
-import { chromium } from "playwright";
 import type { Browser, Page } from "playwright";
+import { chromium } from "playwright";
 import type { BodyFailure, BodyFetchResult } from "./failures.js";
 
 /**

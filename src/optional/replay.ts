@@ -23,8 +23,7 @@ export function requireLatestDeliveryLedger(
     (a) => a.name === sourceName && String(a.workflow_run?.id) === sourceRun && !a.expired
   );
   if (
-    !result ||
-    !result.name.startsWith(`slack-result-${batch}-`) ||
+    !result?.name.startsWith(`slack-result-${batch}-`) ||
     result.workflow_run?.id !== latest.workflow_run?.id ||
     result.id <= latest.id
   )

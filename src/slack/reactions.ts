@@ -1,4 +1,4 @@
-import { SLACK_CONFIG, env } from "../config.js";
+import { env, SLACK_CONFIG } from "../config.js";
 
 /** Notion Status an article can be advanced to based on a Slack reaction. */
 export type ArticleAction = "Read" | "Starred";

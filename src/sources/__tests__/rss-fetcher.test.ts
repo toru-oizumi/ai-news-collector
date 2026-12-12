@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RSSSourceConfig } from "../../types.js";
-import { type RSSItemLike, mapItem } from "../rss-fetcher.js";
+import { mapItem, type RSSItemLike } from "../rss-fetcher.js";
 
 const base: RSSSourceConfig = { name: "Hatena", url: "https://example.com/feed" };
 

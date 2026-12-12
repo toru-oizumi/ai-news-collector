@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import type { RunIdentity } from "../runtime/reports.js";
-import { type BriefBundle, assertDeliverable, digest, renderBundle } from "./bundle.js";
+import { assertDeliverable, type BriefBundle, digest, renderBundle } from "./bundle.js";
 
 export async function writeBriefFiles(directory: string, bundle: BriefBundle): Promise<void> {
   await mkdir(directory, { recursive: true });

@@ -4,7 +4,7 @@ import { NotionRequestError } from "../../notion/request-policy.js";
 import type { PendingPage } from "../backlog.js";
 import { type EnrichmentRow, enrichOne } from "../processor.js";
 import { finished, runEnrichment } from "../runner.js";
-import { type ProcessingState, eligible } from "../state.js";
+import { eligible, type ProcessingState } from "../state.js";
 
 const pages = (n: number): PendingPage[] =>
   Array.from({ length: n }, (_, i) => ({

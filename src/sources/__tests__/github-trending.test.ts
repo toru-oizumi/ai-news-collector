@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type TrendingRepo, isAiRepo, parseTrendingHtml, toArticle } from "../github-trending.js";
+import { isAiRepo, parseTrendingHtml, type TrendingRepo, toArticle } from "../github-trending.js";
 
 // Minimal fixture mirroring the real GitHub Trending markup (two repos).
 const FIXTURE_HTML = `

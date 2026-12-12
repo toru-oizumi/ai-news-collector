@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { type ArtifactRef, requireLatestDeliveryLedger } from "./replay.js";
+
 async function main(): Promise<void> {
   const artifacts = JSON.parse(await readFile("slack-artifacts.json", "utf8")) as ArtifactRef[];
   requireLatestDeliveryLedger(

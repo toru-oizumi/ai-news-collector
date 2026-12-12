@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type LobstersStory, isAiStory, toArticle } from "../lobsters.js";
+import { isAiStory, type LobstersStory, toArticle } from "../lobsters.js";
 
 function makeStory(overrides: Partial<LobstersStory> = {}): LobstersStory {
   return {
