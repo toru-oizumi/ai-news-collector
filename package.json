@@ -28,7 +28,8 @@
     "optional:reactions": "node --no-deprecation --import tsx src/optional/reactions-main.ts",
     "checkpoint": "node --no-deprecation --import tsx src/runtime/checkpoint-main.ts",
     "brief:build": "node --no-deprecation --import tsx src/brief/build-main.ts",
-    "brief:verify": "node --no-deprecation --import tsx src/brief/verify-main.ts"
+    "brief:verify": "node --no-deprecation --import tsx src/brief/verify-main.ts",
+    "collect:diff": "node --no-deprecation --import tsx src/diff/main.ts"
   },
   "dependencies": {
     "@notionhq/client": "^2.2.15",

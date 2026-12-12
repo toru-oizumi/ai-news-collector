@@ -44,6 +44,13 @@ for the output contract, recovery, real retrieval options and the parent-side tr
 See [Reliability and recovery](docs/reliability.md) for processing states, checkpoint
 recovery, behavior changes, limitations, and offline review commands.
 
+## Primary-source diff crawler (manual opt-in)
+
+`npm run collect:diff` baselines three explicit public release/changelog sources, then
+records only additions and edits without model calls or delivery integrations.
+See [Diff crawler and adoption](docs/diff-crawler.md) for replay and switching steps.
+Existing scheduled entry points are unchanged.
+
 ## Setup
 
 ### 1. Notion
