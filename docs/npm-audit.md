@@ -130,3 +130,11 @@ targets, and every named npm script was checked against the manifest. The old
 README body was preserved in `legacy-operation.md` with only heading/link-location
 adjustments. The documented version and live collection/replay commands were
 exercised against an isolated `.runtime/diff-trial/state.json`, without credentials.
+
+## Bounded alternative comparison
+
+A one-time official pnpm 12.29.0 comparison in a disposable worktree passed the
+same 345 application tests and builds, but did not establish a clean native
+toolchain audit and would add 7,581 parallel lockfile lines. It was not adopted.
+See [the comparison and audit limits](package-manager-comparison.md). Existing
+locks, operational workflows and required audit gates remain unchanged.
